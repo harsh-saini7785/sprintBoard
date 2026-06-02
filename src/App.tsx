@@ -41,13 +41,13 @@ export default function App() {
 
   return (
     <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
-      <Box sx={{ px: { xs: 2, md: 4 }, pt: 3, pb: 0.5, display: 'flex', alignItems: 'baseline', gap: 1.5 }}>
-        <Box sx={{ fontFamily: '"Fraunces", serif', fontWeight: 600, fontSize: 30, letterSpacing: '-0.02em' }}>
+      <Box sx={{ px: { xs: 2, md: 4 }, pt: { xs: 2, md: 3 }, pb: 0.5, display: 'flex', alignItems: { xs: 'center', sm: 'baseline' }, flexWrap: 'wrap', gap: 1.5 }}>
+        <Box sx={{ fontFamily: '"Fraunces", serif', fontWeight: 600, fontSize: { xs: 24, md: 30 }, letterSpacing: '-0.02em' }}>
           SprintDesk
         </Box>
         <Box sx={{
-          fontFamily: '"Spline Sans", sans-serif', fontSize: 13, color: 'text.secondary',
-          borderLeft: '2px solid', borderColor: 'primary.main', pl: 1.5,
+          fontFamily: '"Spline Sans", sans-serif', fontSize: { xs: 12, md: 13 }, color: 'text.secondary',
+          borderLeft: { xs: 'none', sm: '2px solid' }, borderColor: 'primary.main', pl: { xs: 0, sm: 1.5 },
         }}>
           a quiet place to ship work
         </Box>
@@ -71,8 +71,9 @@ export default function App() {
         </Box>
       ) : (
         <Box sx={{
-          flex: 1, display: 'flex', gap: 2, px: { xs: 2, md: 4 }, pb: 3, pt: 1,
-          overflowX: 'auto', minHeight: 0,
+          flex: 1, display: 'flex', gap: { xs: 3, md: 2 }, px: { xs: 2, md: 4 }, pb: 3, pt: 1,
+          overflowX: { xs: 'hidden', md: 'auto' }, overflowY: { xs: 'auto', md: 'hidden' },
+          flexDirection: { xs: 'column', md: 'row' }, minHeight: 0,
         }}>
           {COLUMN_META.map(({ id, title }) => (
             <Column

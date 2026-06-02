@@ -54,7 +54,7 @@ export function TopBar() {
         color="inherit"
         startIcon={<FilterListIcon />}
         onClick={(e) => setAnchor(e.currentTarget)}
-        sx={{ borderColor: 'divider', color: 'text.primary' }}
+        sx={{ borderColor: 'divider', color: 'text.primary', flex: { xs: 1, sm: 'none' } }}
       >
         Filters
       </Button>
@@ -63,6 +63,7 @@ export function TopBar() {
         onClick={() => { clearFilters(); setLocalSearch(''); }}
         disabled={count === 0}
         color="primary"
+        sx={{ flex: { xs: 1, sm: 'none' } }}
       >
         Clear{count > 0 ? ` (${count})` : ''}
       </Button>

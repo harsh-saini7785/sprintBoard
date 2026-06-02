@@ -58,9 +58,9 @@ export function Column({ columnId, title, tasks, totalCount, onOpen, drag }: Col
         handleDropAt(dropBeforeId === undefined ? null : dropBeforeId);
       }}
       sx={{
-        display: 'flex', flexDirection: 'column', flex: 1, minWidth: 280, maxWidth: 380,
+        display: 'flex', flexDirection: 'column', flex: { xs: 'none', md: 1 }, minWidth: { xs: '100%', md: 280 },
         bgcolor: 'rgba(31,36,33,0.025)', border: '1px solid', borderColor: 'divider',
-        borderRadius: 3, p: 1.25, maxHeight: '100%',
+        borderRadius: 3, p: 1.25, maxHeight: { xs: 'none', md: '100%' },
       }}
     >
       {/* Header */}
@@ -92,7 +92,7 @@ export function Column({ columnId, title, tasks, totalCount, onOpen, drag }: Col
       </Box>
 
       {/* Task list / drop area */}
-      <Box sx={{ flex: 1, overflowY: 'auto', minHeight: 80, px: 0.25 }}>
+      <Box sx={{ flex: 1, overflowY: { xs: 'visible', md: 'auto' }, minHeight: 80, px: 0.25 }}>
         {tasks.length === 0 && !draggingId && (
           <Box sx={{
             textAlign: 'center', color: 'text.secondary', fontSize: 13,
