@@ -3,10 +3,10 @@ import { Box } from '@mui/material';
 import { COLUMN_META } from './types';
 import type { ColumnId, Task } from './types';
 import { useBoard, matchesFilters, sortColumnTasks, activeFilterCount } from './store';
-import { TopBar } from './components/TopBar';
-import { Column } from './components/Column';
-import { TaskDetailPanel } from './components/TaskDetailPanel';
-import { Toast } from './components/Toast';
+import { TopBar } from './components/TopBar/TopBar';
+import { Column } from './components/Column/Column';
+import { TaskDetailPanel } from './components/TaskDetailPanel/TaskDetailPanel';
+import { Toast } from './components/Toast/Toast';
 import { useDragState } from './hooks/useDragState';
 
 export default function App() {
@@ -63,8 +63,10 @@ export default function App() {
           <Box sx={{ fontFamily: '"Fraunces", serif', fontSize: 20 }}>No tasks match your filters.</Box>
           <Box
             onClick={clearFilters}
-            sx={{ fontFamily: '"Spline Sans", sans-serif', color: 'primary.main', cursor: 'pointer',
-              fontWeight: 600, textDecoration: 'underline' }}
+            sx={{
+              fontFamily: '"Spline Sans", sans-serif', color: 'primary.main', cursor: 'pointer',
+              fontWeight: 600, textDecoration: 'underline'
+            }}
           >
             Clear filters
           </Box>

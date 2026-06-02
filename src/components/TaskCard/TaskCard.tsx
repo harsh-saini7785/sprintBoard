@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Paper } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import type { Task } from '../types';
-import { useBoard } from '../store';
-import { PriorityBadge, TagChip, AvatarInitials, DueDate } from './badges';
+import type { Task } from '../../types';
+import { useBoard } from '../../store';
+import { PriorityBadge, TagChip, AvatarInitials, DueDate } from '../badges/badges';
+import { styles } from './styles';
 
 interface TaskCardProps {
   task: Task;
@@ -51,18 +52,10 @@ export function TaskCard({ task, onOpen, onDragStart, onDragEnd, dragging }: Tas
       onClick={() => { if (!editing && !confirming) onOpen(task.id); }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      sx={{
-        position: 'relative', p: 1.25, mb: 1, cursor: 'pointer',
-        border: '1px solid', borderColor: 'divider', borderRadius: 2,
-        bgcolor: 'background.paper',
-        opacity: dragging ? 0.4 : 1,
-        boxShadow: hover ? '0 4px 14px rgba(31,36,33,0.10)' : '0 1px 2px rgba(31,36,33,0.04)',
-        transform: hover ? 'translateY(-1px)' : 'none',
-        transition: 'box-shadow .15s, transform .15s',
-      }}
+      sx={styles.cardPaper(dragging, hover)}
     >
       {/* Title row */}
-      <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.5, mb: 0.75 }}>
+      <Box sx={styles.titleRow}>
         {editing ? (
           <Box
             component="input"
@@ -75,16 +68,12 @@ export function TaskCard({ task, onOpen, onDragStart, onDragEnd, dragging }: Tas
               if (e.key === 'Enter') { e.preventDefault(); saveTitle(); }
               if (e.key === 'Escape') { e.preventDefault(); setDraft(task.title); setEditing(false); }
             }}
-            sx={{
-              flex: 1, font: 'inherit', fontFamily: '"Fraunces", serif', fontWeight: 600,
-              fontSize: 15, border: '1px solid', borderColor: 'primary.main', borderRadius: 1,
-              px: 0.5, py: 0.25, outline: 'none', bgcolor: 'background.default',
-            }}
+            sx={styles.editInput}
           />
         ) : (
           <Box
             onDoubleClick={(e) => { e.stopPropagation(); setEditing(true); }}
-            sx={{ flex: 1, fontFamily: '"Fraunces", serif', fontWeight: 600, fontSize: 15, lineHeight: 1.25 }}
+            sx={styles.titleBox}
           >
             {task.title}
           </Box>
@@ -93,21 +82,20 @@ export function TaskCard({ task, onOpen, onDragStart, onDragEnd, dragging }: Tas
         {hover && !editing && !confirming && (
           <Box
             onClick={(e) => { e.stopPropagation(); setConfirming(true); }}
-            sx={{ display: 'grid', placeItems: 'center', p: 0.25, color: 'text.secondary',
-              '&:hover': { color: 'error.main' } }}
+            sx={styles.deleteBtnBox}
           >
-            <DeleteOutlineIcon sx={{ fontSize: 18 }} />
+            <DeleteOutlineIcon sx={styles.deleteIcon} />
           </Box>
         )}
       </Box>
 
       {/* Meta row */}
       {!confirming && (
-        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.75 }}>
+        <Box sx={styles.metaRow}>
           <PriorityBadge priority={task.priority} />
           {tag && <TagChip name={tag.name} color={tag.color} />}
           {task.dueDate && <DueDate date={task.dueDate} />}
-          <Box sx={{ flex: 1 }} />
+          <Box sx={styles.metaSpacer} />
           {assignee && <AvatarInitials name={assignee.name} color={assignee.color} />}
         </Box>
       )}
@@ -116,19 +104,19 @@ export function TaskCard({ task, onOpen, onDragStart, onDragEnd, dragging }: Tas
       {confirming && (
         <Box
           onClick={(e) => e.stopPropagation()}
-          sx={{ display: 'flex', alignItems: 'center', gap: 1, fontFamily: '"Spline Sans", sans-serif', fontSize: 13 }}
+          sx={styles.confirmRow}
         >
           <Box>Delete this task?</Box>
-          <Box sx={{ flex: 1 }} />
+          <Box sx={styles.metaSpacer} />
           <Box
             onClick={() => deleteTask(task.id)}
-            sx={{ color: 'error.main', fontWeight: 700, cursor: 'pointer' }}
+            sx={styles.confirmYes}
           >
             Yes
           </Box>
           <Box
             onClick={() => setConfirming(false)}
-            sx={{ color: 'text.secondary', fontWeight: 600, cursor: 'pointer' }}
+            sx={styles.confirmCancel}
           >
             Cancel
           </Box>

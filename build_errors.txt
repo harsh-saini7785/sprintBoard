@@ -1,0 +1,9 @@
+src/components/Column/Column.tsx(4,47): error TS2307: Cannot find module '../../../types' or its corresponding type declarations.
+src/components/Column/Column.tsx(5,26): error TS2307: Cannot find module '../../../store' or its corresponding type declarations.
+src/components/Column/Column.tsx(6,26): error TS2307: Cannot find module '../../TaskCard/TaskCard' or its corresponding type declarations.
+src/components/Column/Column.tsx(7,32): error TS2307: Cannot find module '../../../hooks/useDragState' or its corresponding type declarations.
+src/components/Column/Column.tsx(20,30): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/Column/Column.tsx(21,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/Column/Column.tsx(22,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/Column/Column.tsx(23,36): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/Column/Column.tsx(24,30): error TS7006: Parameter 's' implicitly has an 'any' type.

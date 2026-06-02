@@ -4,10 +4,11 @@ import {
   ToggleButton, Dialog, DialogTitle, DialogActions, Button,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import type { Task, ColumnId, Priority } from '../types';
-import { COLUMN_META, COLUMN_TITLE } from '../types';
-import { useBoard } from '../store';
-import { Combobox } from './Combobox';
+import type { Task, ColumnId, Priority } from '../../types';
+import { COLUMN_META, COLUMN_TITLE } from '../../types';
+import { useBoard } from '../../store';
+import { Combobox } from '../Combobox/Combobox';
+import { styles } from './styles';
 
 interface PanelProps {
   taskId: string | null;
@@ -88,7 +89,7 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
         onClose={attemptClose}
         ModalProps={{ keepMounted: false }}
         slotProps={{ paper: {
-          sx: { width: { xs: '100%', sm: 420 }, bgcolor: 'background.default', p: 0 },
+          sx: styles.drawerPaper,
           // Escape handling: if a text field is focused, blur only.
           onKeyDown: (e: React.KeyboardEvent) => {
             if (e.key === 'Escape') {
@@ -107,21 +108,17 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
         } }}
       >
         {task && draft && (
-          <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <Box sx={styles.panelContainer}>
             {/* Header */}
-            <Box sx={{
-              display: 'flex', alignItems: 'center', px: 2.5, py: 2,
-              borderBottom: '1px solid', borderColor: 'divider',
-            }}>
-              <Box sx={{ fontFamily: '"Spline Sans", sans-serif', fontSize: 12, fontWeight: 700,
-                letterSpacing: '0.08em', textTransform: 'uppercase', color: 'primary.main' }}>
+            <Box sx={styles.headerBox}>
+              <Box sx={styles.headerTitle}>
                 {COLUMN_TITLE[task.column]}
               </Box>
-              <Box sx={{ flex: 1 }} />
+              <Box sx={styles.headerSpacer} />
               <IconButton onClick={attemptClose} size="small"><CloseIcon /></IconButton>
             </Box>
 
-            <Box sx={{ flex: 1, overflowY: 'auto', px: 2.5, py: 2.5, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <Box sx={styles.contentBox}>
               {/* Title */}
               <TextField
                 value={draft.title}
@@ -129,7 +126,7 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
                 onBlur={() => { if (draft.title.trim()) persist({ title: draft.title.trim() }); else commit({ title: task.title }); }}
                 variant="standard"
                 placeholder="Task title"
-                slotProps={{ input: { sx: { fontFamily: '"Fraunces", serif', fontSize: 22, fontWeight: 600 } } }}
+                slotProps={{ input: { sx: styles.titleInput } }}
               />
 
               {/* Priority */}
@@ -141,7 +138,7 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
                   size="small"
                 >
                   {(['Low', 'Medium', 'High'] as Priority[]).map((p) => (
-                    <ToggleButton key={p} value={p} sx={{ fontFamily: '"Spline Sans", sans-serif', px: 2 }}>
+                    <ToggleButton key={p} value={p} sx={styles.priorityToggleBtn}>
                       {p}
                     </ToggleButton>
                   ))}
@@ -158,7 +155,7 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
                     commit({ dueDate: v }); persist({ dueDate: v });
                   }}
                   size="small"
-                  slotProps={{ input: { sx: { fontFamily: '"Spline Sans", sans-serif' } } }}
+                  slotProps={{ input: { sx: styles.dateInput } }}
                 />
               </Field>
 
@@ -194,7 +191,7 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
                   multiline minRows={4}
                   fullWidth
                   placeholder="Add a description…"
-                  slotProps={{ input: { sx: { fontFamily: '"Spline Sans", sans-serif', fontSize: 14 } } }}
+                  slotProps={{ input: { sx: styles.descInput } }}
                 />
               </Field>
 
@@ -208,11 +205,11 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
                     const to = e.target.value as ColumnId;
                     if (to) moveTask(task.id, to);
                   }}
-                  sx={{ fontFamily: '"Spline Sans", sans-serif', minWidth: 180 }}
+                  sx={styles.selectProps}
                 >
-                  <MenuItem value="" disabled sx={{ fontSize: 14 }}>Choose column…</MenuItem>
+                  <MenuItem value="" disabled sx={styles.menuItem}>Choose column…</MenuItem>
                   {otherColumns.map((c) => (
-                    <MenuItem key={c.id} value={c.id} sx={{ fontSize: 14 }}>{c.title}</MenuItem>
+                    <MenuItem key={c.id} value={c.id} sx={styles.menuItem}>{c.title}</MenuItem>
                   ))}
                 </Select>
               </Field>
@@ -222,10 +219,10 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
       </Drawer>
 
       <Dialog open={confirmDiscard} onClose={() => setConfirmDiscard(false)}>
-        <DialogTitle sx={{ fontFamily: '"Fraunces", serif', fontSize: 18 }}>
+        <DialogTitle sx={styles.dialogTitle}>
           You have unsaved changes. Discard them?
         </DialogTitle>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
+        <DialogActions sx={styles.dialogActions}>
           <Button onClick={() => setConfirmDiscard(false)} color="inherit">Keep editing</Button>
           <Button
             onClick={() => { setConfirmDiscard(false); onClose(); }}
@@ -241,11 +238,8 @@ export function TaskDetailPanel({ taskId, onClose }: PanelProps) {
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <Box>
-      <Box sx={{
-        fontFamily: '"Spline Sans", sans-serif', fontSize: 12, fontWeight: 600,
-        color: 'text.secondary', mb: 0.75, letterSpacing: '0.04em', textTransform: 'uppercase',
-      }}>
+    <Box sx={styles.fieldBox}>
+      <Box sx={styles.fieldLabel}>
         {label}
       </Box>
       {children}

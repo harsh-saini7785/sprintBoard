@@ -1,0 +1,95 @@
+export const styles = {
+  topBarContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 1.5,
+    flexWrap: 'wrap',
+    px: { xs: 2, md: 4 },
+    py: 2,
+  },
+  searchField: {
+    width: { xs: '100%', sm: 280 },
+    bgcolor: 'background.paper',
+    borderRadius: 2,
+  },
+  searchInput: {
+    fontFamily: '"Spline Sans", sans-serif',
+  },
+  searchIcon: {
+    fontSize: 19,
+    color: 'text.secondary',
+  },
+  filterBtn: {
+    borderColor: 'divider',
+    color: 'text.primary',
+    flex: { xs: 1, sm: 'none' },
+  },
+  clearBtn: {
+    flex: { xs: 1, sm: 'none' },
+  },
+  popoverPaper: {
+    p: 2.5,
+    width: 300,
+    mt: 1,
+  },
+  toggleBtn: {
+    fontFamily: '"Spline Sans", sans-serif',
+    px: 1.5,
+  },
+  assigneeList: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  assigneeLabelBox: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 1,
+  },
+  avatarBox: (color: string) => ({
+    width: 20,
+    height: 20,
+    borderRadius: '50%',
+    bgcolor: color,
+    color: '#fff',
+    display: 'grid',
+    placeItems: 'center',
+    fontSize: 9,
+    fontWeight: 700,
+    fontFamily: '"Spline Sans", sans-serif',
+  }),
+  assigneeName: {
+    fontFamily: '"Spline Sans", sans-serif',
+    fontSize: 14,
+  },
+  tagList: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 0.75,
+  },
+  tagBox: (on: boolean, color: string) => ({
+    px: 1,
+    py: 0.4,
+    borderRadius: 1,
+    fontSize: 12.5,
+    fontWeight: 600,
+    cursor: 'pointer',
+    fontFamily: '"Spline Sans", sans-serif',
+    bgcolor: on ? color : 'transparent',
+    color: on ? '#fff' : 'text.primary',
+    border: '1.5px solid',
+    borderColor: on ? color : 'divider',
+  }),
+  filterGroupContainer: {
+    mb: 2,
+    '&:last-child': { mb: 0 },
+  },
+  filterGroupLabel: {
+    fontFamily: '"Spline Sans", sans-serif',
+    fontSize: 11.5,
+    fontWeight: 700,
+    color: 'text.secondary',
+    mb: 1,
+    letterSpacing: '0.06em',
+    textTransform: 'uppercase',
+  },
+};

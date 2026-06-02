@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Paper, Button } from '@mui/material';
-import { useBoard } from '../store';
+import { useBoard } from '../../store';
+import { styles } from './styles';
 
 const DURATION = 5000;
 
@@ -39,29 +40,25 @@ export function Toast() {
   if (!undo) return null;
 
   return (
-    <Box sx={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 2000 }}>
+    <Box sx={styles.toastContainer}>
       <Paper
         elevation={8}
-        sx={{
-          minWidth: 320, overflow: 'hidden', borderRadius: 2,
-          bgcolor: 'secondary.main', color: '#FBF8F1',
-          border: '1px solid rgba(255,255,255,0.08)',
-        }}
+        sx={styles.toastPaper}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 2, py: 1.25 }}>
-          <Box sx={{ fontFamily: '"Spline Sans", sans-serif', fontSize: 14, flex: 1 }}>
+        <Box sx={styles.contentBox}>
+          <Box sx={styles.messageText}>
             {undo.message}
           </Box>
           <Button
             onClick={performUndo}
             size="small"
-            sx={{ color: '#FF9472', fontWeight: 700, minWidth: 0 }}
+            sx={styles.undoBtn}
           >
             Undo
           </Button>
         </Box>
-        <Box sx={{ height: 3, bgcolor: 'rgba(255,255,255,0.12)' }}>
-          <Box sx={{ height: '100%', width: `${progress}%`, bgcolor: 'primary.main' }} />
+        <Box sx={styles.progressBarContainer}>
+          <Box sx={styles.progressBar(progress)} />
         </Box>
       </Paper>
     </Box>

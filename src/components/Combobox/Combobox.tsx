@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Paper, Popper, ClickAwayListener } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { styles } from './styles';
 
 export interface ComboItem {
   id: string;
@@ -79,13 +80,8 @@ export function Combobox({
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <Box
-        sx={{
-          fontFamily: '"Spline Sans", sans-serif', fontSize: 12, fontWeight: 600,
-          color: 'text.secondary', mb: 0.75, letterSpacing: '0.04em', textTransform: 'uppercase',
-        }}
-      >
+    <Box sx={styles.comboboxContainer}>
+      <Box sx={styles.labelBox}>
         {label}
       </Box>
 
@@ -94,39 +90,25 @@ export function Combobox({
           <Box
             ref={anchorRef}
             onClick={() => { setOpen(true); inputRef.current?.focus(); }}
-            sx={{
-              display: 'flex', alignItems: 'center', gap: 1, minHeight: 42,
-              px: 1.25, py: 0.5, border: '1.5px solid', borderColor: open ? 'primary.main' : 'divider',
-              borderRadius: 2, bgcolor: 'background.paper', cursor: 'text',
-              transition: 'border-color .15s',
-            }}
+            sx={styles.inputContainer(open)}
           >
             {selected && (
               renderAsChip ? (
-                <Box sx={{
-                  display: 'inline-flex', alignItems: 'center', gap: 0.5,
-                  bgcolor: selected.color, color: '#fff', borderRadius: 1,
-                  px: 0.9, py: 0.25, fontSize: 12.5, fontWeight: 600,
-                  fontFamily: '"Spline Sans", sans-serif',
-                }}>
+                <Box sx={styles.chipBox(selected.color)}>
                   {selected.name}
                   <CloseIcon
-                    sx={{ fontSize: 14, cursor: 'pointer', opacity: 0.85, '&:hover': { opacity: 1 } }}
+                    sx={styles.chipCloseIcon}
                     onClick={(e) => { e.stopPropagation(); onClear(); }}
                   />
                 </Box>
               ) : (
-                <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
-                  <Box sx={{
-                    width: 24, height: 24, borderRadius: '50%', bgcolor: selected.color,
-                    color: '#fff', display: 'grid', placeItems: 'center', fontSize: 11,
-                    fontWeight: 700, fontFamily: '"Spline Sans", sans-serif',
-                  }}>
+                <Box sx={styles.avatarContainer}>
+                  <Box sx={styles.avatarBox(selected.color)}>
                     {initials(selected.name)}
                   </Box>
-                  <Box sx={{ fontFamily: '"Spline Sans", sans-serif', fontSize: 14 }}>{selected.name}</Box>
+                  <Box sx={styles.avatarName}>{selected.name}</Box>
                   <CloseIcon
-                    sx={{ fontSize: 16, cursor: 'pointer', color: 'text.secondary', '&:hover': { color: 'text.primary' } }}
+                    sx={styles.avatarCloseIcon}
                     onClick={(e) => { e.stopPropagation(); onClear(); }}
                   />
                 </Box>
@@ -140,10 +122,7 @@ export function Combobox({
               onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
               onFocus={() => setOpen(true)}
               onKeyDown={onKeyDown}
-              sx={{
-                flex: 1, minWidth: 40, border: 'none', outline: 'none', bgcolor: 'transparent',
-                fontFamily: '"Spline Sans", sans-serif', fontSize: 14, color: 'text.primary',
-              }}
+              sx={styles.inputField}
             />
           </Box>
 
@@ -155,10 +134,10 @@ export function Combobox({
           >
             <Paper
               elevation={6}
-              sx={{ mt: 0.5, py: 0.5, maxHeight: 240, overflowY: 'auto', border: '1px solid', borderColor: 'divider' }}
+              sx={styles.popperPaper}
             >
               {filtered.length === 0 && !showCreate && (
-                <Box sx={{ px: 1.5, py: 1, color: 'text.secondary', fontSize: 13, fontFamily: '"Spline Sans", sans-serif' }}>
+                <Box sx={styles.noMatchesBox}>
                   No matches
                 </Box>
               )}
@@ -204,18 +183,12 @@ function Option({
     <Box
       onMouseEnter={onMouseEnter}
       onMouseDown={onMouseDown}
-      sx={{
-        display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 0.85, cursor: 'pointer',
-        bgcolor: active ? 'rgba(194,69,30,0.10)' : 'transparent',
-        fontFamily: '"Spline Sans", sans-serif', fontSize: 14,
-      }}
+      sx={styles.optionBox(active)}
     >
       {!create && (
-        <Box sx={{
-          width: 12, height: 12, borderRadius: asChip ? 0.5 : '50%', bgcolor: color, flexShrink: 0,
-        }} />
+        <Box sx={styles.optionColorBox(color, asChip)} />
       )}
-      <Box sx={{ color: create ? 'primary.main' : 'text.primary', fontWeight: create ? 600 : 400 }}>
+      <Box sx={styles.optionTextBox(create)}>
         {children}
       </Box>
     </Box>
